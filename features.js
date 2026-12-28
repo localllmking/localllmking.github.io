@@ -114,6 +114,10 @@ function skillTags(r) {
  return skills.length?'<span class="skillTags">'+skills.map((s,i)=>'<span class="tag" title="'+range(s.v,s.u)+' / 100"><b>'+(i+1)+'.</b> '+esc(s.k)+'</span>').join('')+'</span>'+standoutBadge(r):'—'
 }
 function filmed(r){return r.a.find(x=>window.craneReviews?.[x.seed]?.clip)}
+function setupLink(x){
+ const clip=window.craneReviews[x.seed].clip
+ return '<a class="ide" target="_blank" rel="noopener" href="settings.html#'+clip+'" aria-label="'+esc(x.model)+' settings">'+esc(x.ide)+' · Settings ↗</a>'
+}
 function gameLink(x,download=false){
  const game='games/'+window.craneReviews[x.seed].clip+'.html'
  return '<a class="gameLink" href="'+game+'" '+(download?'download':'target="_blank" rel="noopener noreferrer"')+' aria-label="'+(download?'Download ':'Play ')+esc(x.model)+' game">'+(download?'Download game ↓':'Play game ↗')+'</a>'
@@ -122,7 +126,7 @@ function modelCell(r,i,link){
  let build=filmed(r)
  if(!build)return link
  let clip=window.craneReviews[build.seed].clip
- return '<div class="modelCell"><button class="play" aria-label="Watch '+esc(r.m)+' gameplay" title="Watch 5 seconds" onclick="playClip('+i+')"><img src="videos/'+clip+'.jpg" alt=""><span>▶</span></button><div>'+link+'<div class="gameActions">'+gameLink(build)+(build.ide?'<small class="ide">'+esc(build.ide)+'</small>':'')+'</div></div></div>'
+ return '<div class="modelCell"><button class="play" aria-label="Watch '+esc(r.m)+' gameplay" title="Watch 5 seconds" onclick="playClip('+i+')"><img src="videos/'+clip+'.jpg" alt=""><span>▶</span></button><div>'+link+'<div class="gameActions">'+gameLink(build)+setupLink(build)+'</div></div></div>'
 }
 function playClip(i){
  const r=rows[i],x=filmed(r),src='videos/'+window.craneReviews[x.seed].clip
@@ -133,7 +137,7 @@ function playClip(i){
 }
 function filmProfile(r,i){
  const x=filmed(r)
- return x?'<div class="row filmProfile">'+gameLink(x)+'<button onclick="playClip('+i+')">▶ Watch 5 s gameplay</button>'+gameLink(x,true)+(x.ide?'<span class="tag">'+esc(x.ide)+' · operator reported</span>':'')+'</div><p>Opens in a new tab. Use a keyboard and mouse. The downloaded HTML runs offline with WebGL.</p>':''
+ return x?'<div class="row filmProfile">'+gameLink(x)+'<button onclick="playClip('+i+')">▶ Watch 5 s gameplay</button>'+gameLink(x,true)+setupLink(x)+'</div><p>Opens in a new tab. Use a keyboard and mouse. The downloaded HTML runs offline with WebGL.</p>':''
 }
 function stopVideo(){
  const player=modal.querySelector('video')

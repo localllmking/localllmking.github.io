@@ -1,0 +1,254 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crane Five · Model settings | LocalLLMKing</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:32px 4vw 80px;background:#0b1016;color:#f2f6fa;font:16px/1.5 system-ui,"Segoe UI",sans-serif;color-scheme:dark}
+a{color:#bafa74;text-decoration:none}a:hover{text-decoration:underline}
+h1{letter-spacing:-.04em;line-height:1.13;margin:12px 0;font-size:clamp(34px,5vw,54px)}h2{margin:6px 0 14px;line-height:1.25}p{color:#b5c5d4;font-size:15px;max-width:90ch}nav,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+nav a,button{background:#18232d;color:#d9e8f4;padding:8px 13px;border-radius:8px;border:1px solid #32414f;font:600 14px system-ui;cursor:pointer}nav a:hover,button:hover{border-color:#bafa74;text-decoration:none}
+article{background:#121a21;border-radius:16px;border:1px solid #293640;margin:22px 0;padding:clamp(14px,3vw,25px);scroll-margin-top:16px}
+article:target{border-color:#9bcb71}small{color:#bafa74;letter-spacing:1.2px;text-transform:uppercase;font-weight:650;font-size:12px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+section{border-radius:12px;padding:16px;background:#0c131a}h3{margin:0 0 10px;font-size:15px;color:#b8d7f7}dl{margin:0;font-size:14px}dl div{display:flex;justify-content:space-between;border-top:1px solid #1d2a33;gap:12px;padding:7px 0}dt{color:#b1c1ce;min-width:32%}dd{margin:0;text-align:right;overflow-wrap:anywhere;font-weight:600}
+details{border-top:1px solid #31404c}summary{padding:12px 0;cursor:pointer;font-weight:600;color:#bafa74}details p{margin:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#070d12;border-radius:8px;padding:14px;font-size:13px}.up{display:inline-block;margin-top:14px;font-size:13px}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}section{padding:11px}dl{font-size:13px}}
+</style>
+<body id="top"><a href="index.html">← Model leaderboard</a> &nbsp; · &nbsp; <a href="prompt.html">View prompt ↗</a>
+<h1>Crane Five settings</h1>
+<p>The four local builds used LM Studio Bionic 1.2.9. Sonnet 5 ran in Devin IDE.</p>
+<p>Session values come from the benchmark records. Sampling defaults come from the saved profiles. Shell modes describe the original sessions. The downloadable examples leave your shell permissions unchanged.</p>
+<nav><a href="#nemochonk-gufo">NemoChonk Gufo</a><a href="#mistral-mxfp4">Mistral MXFP4</a><a href="#qwen4-q8">Qwen4 Q8</a><a href="#muse-glimmer">Muse Glimmer</a><a href="#sonnet-5">Sonnet 5</a></nav>
+<article id="nemochonk-gufo"><small>LM Studio Bionic / Gufo</small><h2>NemoChonk Nano 95B A7B · Gufo</h2><div class="facts"><section><h3>Recorded Bionic session</h3><dl><div><dt>Bionic reasoning</dt><dd>high</dd></div><div><dt>Presentation</dt><dd>omni</dd></div><div><dt>Shell mode during test</dt><dd>allowAll</dd></div></dl></section><section><h3>Bionic external model</h3><dl><div><dt>Profile</dt><dd>Gufo - NemoChonk Nano 95B A7B UD-Q4 MTP</dd></div><div><dt>Route</dt><dd>Chat Completions via llama-swap 286</dd></div><div><dt>Model alias</dt><dd>gufo-nemochonk-udq4</dd></div><div><dt>Context</dt><dd>262,144 tokens</dd></div><div><dt>Max output</dt><dd>65,536 tokens</dd></div><div><dt>Vision / tools</dt><dd>On / on</dd></div></dl></section><section><h3>Gufo server profile</h3><dl><div><dt>Gufo build</dt><dd>dev-c230d29</dd></div><div><dt>Gufo model</dt><dd>nemochonk-nano-95b-a7b-q4</dd></div><div><dt>Quant</dt><dd>Unsloth UD-Q4_K_XL</dd></div><div><dt>Draft</dt><dd>mtp</dd></div><div><dt>Draft file</dt><dd>mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf</dd></div><div><dt>Sessions / RAM cache</dt><dd>1 / 8 GiB</dd></div><div><dt>Reasoning default</dt><dd>high</dd></div><div><dt>GPU_MAX_HW_QUEUES</dt><dd>4</dd></div></dl></section><section><h3>Configured sampling</h3><dl><div><dt>Temperature</dt><dd>1</dd></div><div><dt>Top P</dt><dd>1</dd></div><div><dt>Top K</dt><dd>0</dd></div><div><dt>Min P</dt><dd>0.005</dd></div></dl></section></div><p>Bionic and Gufo both specified high reasoning. These are saved server settings. No matching request trace confirms every sampling value.</p><details><summary>Bionic profile · JSON</summary><p>This is one entry for the models object in external-api-models.json. Merge it with your existing entries. The endpoint uses the local llama-swap proxy.</p><div class="actions"><button class="copy">Copy</button><button class="save" data-file="gufo-nemochonk-udq4.json">Download JSON</button></div><pre>{
+  &quot;Gufo - NemoChonk Nano 95B A7B UD-Q4 MTP&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;apiStyle&quot;: &quot;chatCompletions&quot;,
+    &quot;baseUrl&quot;: &quot;http://127.0.0.1:18080/v1&quot;,
+    &quot;apiKey&quot;: null,
+    &quot;model&quot;: &quot;gufo-nemochonk-udq4&quot;,
+    &quot;maxContextLength&quot;: 262144,
+    &quot;maxOutputTokens&quot;: 65536,
+    &quot;vision&quot;: true,
+    &quot;reasoningLevels&quot;: [
+      &quot;low&quot;,
+      &quot;high&quot;,
+      &quot;xhigh&quot;
+    ]
+  }
+}</pre></details><details><summary>Gufo launch settings · llama-swap YAML</summary><p>This single-model example uses the recorded arguments and a sample Windows executable path. Adjust the path for your Gufo build. The model files must already be installed. Run the proxy on 127.0.0.1:18080. Keep the port placeholder for llama-swap.</p><div class="actions"><button class="copy">Copy</button><button class="save" data-file="gufo-nemochonk-udq4.yaml">Download YAML</button></div><pre>startPort: 18081
+healthCheckTimeout: 600
+unloadTimeout: 30
+captureBuffer: 0
+logLevel: info
+logToStdout: &quot;proxy,upstream&quot;
+models:
+  gufo-nemochonk-udq4:
+    cmd: &gt;-
+      &quot;C:/Gufo/dev-c230d29/gufo.exe&quot;
+      serve --host 127.0.0.1 --port ${PORT} llm
+      --log-progress --no-download --model nemochonk-nano-95b-a7b-q4 --served-model-name gufo-nemochonk-udq4
+      --context 262144 --sessions 1 --cache-ram-bytes 8589934592
+      --speculative mtp --reasoning-effort high --log-level info --temperature 1 --top-p 1 --top-k 0 --min-p 0.005
+    checkEndpoint: /ready
+    env:
+      - &quot;GPU_MAX_HW_QUEUES=4&quot;
+    capabilities:
+      in: [text, image]
+      out: [text]
+      tools: true
+</pre></details><a class="up" href="#top">Back to models ↑</a></article>
+<article id="mistral-mxfp4"><small>LM Studio Bionic / Indexed model</small><h2>Mistral 5 Nano Preview · MXFP4</h2><div class="facts"><section><h3>Recorded Bionic session</h3><dl><div><dt>Bionic reasoning</dt><dd>high</dd></div><div><dt>Presentation</dt><dd>omni</dd></div><div><dt>Shell mode during test</dt><dd>allowAll</dd></div></dl></section><section><h3>Recorded model load</h3><dl><div><dt>Model identifier</dt><dd>mistralai/mistral-5-nano-preview</dd></div><div><dt>File</dt><dd>NemoChonk-Nano-95B-A7B-Preview-MXFP4_MOE-00001-of-00002.gguf</dd></div><div><dt>Context</dt><dd>262,144 tokens</dd></div><div><dt>CPU threads</dt><dd>16</dd></div><div><dt>Parallel sessions</dt><dd>1</dd></div><div><dt>Unified KV cache</dt><dd>On</dd></div><div><dt>Speculative decoding</dt><dd>MTP · native</dd></div></dl></section><section><h3>Model configuration</h3><dl><div><dt>Auto fit</dt><dd>Off</dd></div><div><dt>GPU offload ratio</dt><dd>1</dd></div><div><dt>Reasoning token limit</dt><dd>Unchecked</dd></div><div><dt>Draft tokens (min / max)</dt><dd>0 / 3</dd></div><div><dt>Min continue probability</dt><dd>0</dd></div><div><dt>Vision adapter</dt><dd>mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf</dd></div></dl></section><section><h3>Sampling defaults</h3><dl><div><dt>Temperature</dt><dd>1.0</dd></div><div><dt>Top P</dt><dd>1.0</dd></div><div><dt>Top K</dt><dd>Unset</dd></div><div><dt>Min P</dt><dd>0.005</dd></div></dl></section></div><p>The sampling values come from the saved model definition. No request log confirms overrides. Unset means the profile did not specify a value. The 8,192-token budget in the JSON is unchecked.</p><details><summary>Bionic model defaults · JSON</summary><p>Use this saved profile as a reference for the model load settings. Sampling defaults come from the model definition above. Set the session reasoning level separately.</p><div class="actions"><button class="copy">Copy</button><button class="save" data-file="mistral-mxfp4.json">Download JSON</button></div><pre>{
+  &quot;preset&quot;: &quot;&quot;,
+  &quot;operation&quot;: {
+    &quot;fields&quot;: [
+      {
+        &quot;key&quot;: &quot;llm.prediction.reasoning.budgetTokens&quot;,
+        &quot;value&quot;: {
+          &quot;checked&quot;: false,
+          &quot;value&quot;: 8192
+        }
+      }
+    ]
+  },
+  &quot;load&quot;: {
+    &quot;fields&quot;: [
+      {
+        &quot;key&quot;: &quot;llm.load.llama.cpuThreadPoolSize&quot;,
+        &quot;value&quot;: 16
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.autoFit&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.contextLength&quot;,
+        &quot;value&quot;: 262144
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.acceleration.offloadRatio&quot;,
+        &quot;value&quot;: 1
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.numParallelSessions&quot;,
+        &quot;value&quot;: 1
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMtp&quot;,
+        &quot;value&quot;: true
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftSimple&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftDflashSidecar&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftDsparkSidecar&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMtpSidecar&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftModel&quot;,
+        &quot;value&quot;: &quot;&quot;
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMaxTokens&quot;,
+        &quot;value&quot;: 3
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMinTokens&quot;,
+        &quot;value&quot;: 0
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMinContinueProbability&quot;,
+        &quot;value&quot;: 0
+      }
+    ]
+  }
+}</pre></details><a class="up" href="#top">Back to models ↑</a></article>
+<article id="qwen4-q8"><small>LM Studio Bionic / Gufo</small><h2>Qwen4 35B A3B · Gufo</h2><div class="facts"><section><h3>Recorded Bionic session</h3><dl><div><dt>Bionic reasoning</dt><dd>xhigh</dd></div><div><dt>Presentation</dt><dd>omni</dd></div><div><dt>Shell mode during test</dt><dd>allowAll</dd></div></dl></section><section><h3>Bionic external model</h3><dl><div><dt>Profile</dt><dd>Gufo - Qwen4 35B A3B Q8 DFlash2</dd></div><div><dt>Route</dt><dd>Chat Completions via llama-swap 286</dd></div><div><dt>Model alias</dt><dd>gufo-qwen4-q8</dd></div><div><dt>Context</dt><dd>262,144 tokens</dd></div><div><dt>Max output</dt><dd>32,768 tokens</dd></div><div><dt>Vision / tools</dt><dd>On / on</dd></div></dl></section><section><h3>Gufo server profile</h3><dl><div><dt>Gufo build</dt><dd>v0.45.0</dd></div><div><dt>Gufo model</dt><dd>qwen4-35b-a3b-q8</dd></div><div><dt>Quant</dt><dd>Unsloth UD-Q8_K_XL</dd></div><div><dt>Draft</dt><dd>dflash2</dd></div><div><dt>Draft file</dt><dd>Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf</dd></div><div><dt>Sessions / RAM cache</dt><dd>1 / 8 GiB</dd></div><div><dt>Reasoning default</dt><dd>high</dd></div><div><dt>Preserve thinking</dt><dd>on</dd></div></dl></section><section><h3>Configured sampling</h3><dl><div><dt>Temperature</dt><dd>1</dd></div><div><dt>Top P</dt><dd>0.95</dd></div><div><dt>Top K</dt><dd>20</dd></div><div><dt>Min P</dt><dd>0</dd></div></dl></section></div><p>Bionic requested xhigh. Gufo’s launch default was high. The effective level for each request could not be verified. These are saved server settings. No matching request trace confirms every sampling value.</p><details><summary>Bionic profile · JSON</summary><p>This is one entry for the models object in external-api-models.json. Merge it with your existing entries. The endpoint uses the local llama-swap proxy.</p><div class="actions"><button class="copy">Copy</button><button class="save" data-file="gufo-qwen4-q8.json">Download JSON</button></div><pre>{
+  &quot;Gufo - Qwen4 35B A3B Q8 DFlash2&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;apiStyle&quot;: &quot;chatCompletions&quot;,
+    &quot;baseUrl&quot;: &quot;http://127.0.0.1:18080/v1&quot;,
+    &quot;apiKey&quot;: null,
+    &quot;model&quot;: &quot;gufo-qwen4-q8&quot;,
+    &quot;maxContextLength&quot;: 262144,
+    &quot;maxOutputTokens&quot;: 32768,
+    &quot;vision&quot;: true,
+    &quot;reasoningLevels&quot;: [
+      &quot;low&quot;,
+      &quot;high&quot;,
+      &quot;xhigh&quot;
+    ]
+  }
+}</pre></details><details><summary>Gufo launch settings · llama-swap YAML</summary><p>This single-model example uses the recorded arguments and a sample Windows executable path. Adjust the path for your Gufo build. The model files must already be installed. Run the proxy on 127.0.0.1:18080. Keep the port placeholder for llama-swap.</p><div class="actions"><button class="copy">Copy</button><button class="save" data-file="gufo-qwen4-q8.yaml">Download YAML</button></div><pre>startPort: 18081
+healthCheckTimeout: 600
+unloadTimeout: 30
+captureBuffer: 0
+logLevel: info
+logToStdout: &quot;proxy,upstream&quot;
+models:
+  gufo-qwen4-q8:
+    cmd: &gt;-
+      &quot;C:/Gufo/v0.45.0/gufo.exe&quot;
+      serve --host 127.0.0.1 --port ${PORT} llm
+      --log-progress --no-download --model qwen4-35b-a3b-q8 --served-model-name gufo-qwen4-q8
+      --context 262144 --sessions 1 --cache-ram-bytes 8589934592
+      --speculative dflash2 --reasoning-effort high --preserve-thinking on --log-level info --temperature 1 --top-p 0.95 --top-k 20 --min-p 0
+    checkEndpoint: /ready
+    capabilities:
+      in: [text, image]
+      out: [text]
+      tools: true
+</pre></details><a class="up" href="#top">Back to models ↑</a></article>
+<article id="muse-glimmer"><small>LM Studio Bionic / Indexed model</small><h2>Muse Glimmer 1.5 · Q8 Unsloth</h2><div class="facts"><section><h3>Recorded Bionic session</h3><dl><div><dt>Bionic reasoning</dt><dd>xhigh</dd></div><div><dt>Presentation</dt><dd>omni</dd></div><div><dt>Shell mode during test</dt><dd>autoReview</dd></div></dl></section><section><h3>Recorded model load</h3><dl><div><dt>Model identifier</dt><dd>local/muse-glimmer-1.5-q8bit-unsloth</dd></div><div><dt>File</dt><dd>Muse-Glimmer-1.5-30B-Q8_0.gguf</dd></div><div><dt>Context</dt><dd>262,144 tokens</dd></div><div><dt>CPU threads</dt><dd>16</dd></div><div><dt>Parallel sessions</dt><dd>1</dd></div><div><dt>Unified KV cache</dt><dd>On</dd></div><div><dt>Speculative decoding</dt><dd>DFlash2 · sidecar</dd></div></dl></section><section><h3>Model configuration</h3><dl><div><dt>Auto fit</dt><dd>Off</dd></div><div><dt>GPU offload ratio</dt><dd>No saved override</dd></div><div><dt>Reasoning token limit</dt><dd>Unchecked</dd></div><div><dt>Draft tokens (min / max)</dt><dd>0 / 7</dd></div><div><dt>Min continue probability</dt><dd>0</dd></div><div><dt>Draft model</dt><dd>dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf</dd></div><div><dt>Vision</dt><dd>Off</dd></div><div><dt>Flash attention</dt><dd>Disabled at runtime for K/V rows</dd></div><div><dt>Deferred tools</dt><dd>tool_name_and_description</dd></div><div><dt>Cutoff date field</dt><dd>2026-02-28</dd></div></dl></section><section><h3>Sampling defaults</h3><dl><div><dt>Temperature</dt><dd>1.0</dd></div><div><dt>Top P</dt><dd>0.95</dd></div><div><dt>Top K</dt><dd>64</dd></div><div><dt>Min P</dt><dd>Unset</dd></div></dl></section></div><p>The sampling values come from the saved model definition. No request log confirms overrides. Unset means the profile did not specify a value. The 8,192-token budget in the JSON is unchecked.</p><details><summary>Bionic model defaults · JSON</summary><p>Use this saved profile as a reference for the model load settings. Sampling defaults come from the model definition above. Set the session reasoning level separately. Match the draft identifier to your installed DFlash model.</p><div class="actions"><button class="copy">Copy</button><button class="save" data-file="muse-glimmer.json">Download JSON</button></div><pre>{
+  &quot;preset&quot;: &quot;&quot;,
+  &quot;operation&quot;: {
+    &quot;fields&quot;: [
+      {
+        &quot;key&quot;: &quot;llm.prediction.reasoning.budgetTokens&quot;,
+        &quot;value&quot;: {
+          &quot;checked&quot;: false,
+          &quot;value&quot;: 8192
+        }
+      }
+    ]
+  },
+  &quot;load&quot;: {
+    &quot;fields&quot;: [
+      {
+        &quot;key&quot;: &quot;llm.load.llama.cpuThreadPoolSize&quot;,
+        &quot;value&quot;: 16
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.autoFit&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.contextLength&quot;,
+        &quot;value&quot;: 262144
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMtp&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftSimple&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftDflashSidecar&quot;,
+        &quot;value&quot;: true
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftDsparkSidecar&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMtpSidecar&quot;,
+        &quot;value&quot;: false
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftModel&quot;,
+        &quot;value&quot;: &quot;unsloth/muse glimmer 1.5 Q8/dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf&quot;
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMaxTokens&quot;,
+        &quot;value&quot;: 7
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMinTokens&quot;,
+        &quot;value&quot;: 0
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.llama.speculativeDecoding.draftMinContinueProbability&quot;,
+        &quot;value&quot;: 0
+      },
+      {
+        &quot;key&quot;: &quot;llm.load.numParallelSessions&quot;,
+        &quot;value&quot;: 1
+      }
+    ]
+  }
+}</pre></details><a class="up" href="#top">Back to models ↑</a></article>
+<article id="sonnet-5"><small>Devin IDE</small><h2>Sonnet 5</h2><div class="facts"><section><h3>Reported setup</h3><dl><div><dt>Interface</dt><dd>Devin IDE</dd></div><div><dt>First request</dt><dd>56 min (estimated)</dd></div></dl></section></div><p>This run used Devin IDE. No Bionic or Gufo profile applies. The reasoning and sampling settings were not recorded.</p><a class="up" href="#top">Back to models ↑</a></article>
+<script>
+for(const el of document.querySelectorAll('details')){
+ const copy=el.querySelector('.copy'),save=el.querySelector('.save'),pre=el.querySelector('pre')
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copied ✓'}
+  catch{getSelection().selectAllChildren(pre);copy.textContent='Selected · Copy'}
+  setTimeout(()=>copy.textContent='Copy',2300)
+ }
+ save.onclick=()=>{
+  const url=URL.createObjectURL(new Blob([pre.textContent],{type:'text/plain;charset=utf-8'}))
+  const a=document.createElement('a')
+  a.href=url;a.download=save.dataset.file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+ }
+}
+</script></body></html>
+
