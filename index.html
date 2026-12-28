@@ -29,6 +29,9 @@ button:disabled{opacity:.5;cursor:default}td,th{padding-inline:8px}.name{white-s
 .skillTags b{color:var(--lime);margin-right:3px}.skillTags .tag:nth-child(2) b{color:#87c9ff}.skillTags .tag{padding:3px 8px}
 .cinema{width:min(1140px,94vw)}.cinema video{display:block;width:100%;aspect-ratio:16/9;max-height:65vh;border-radius:9px;background:#080c10;margin:14px 0 18px}.filmProfile{margin:12px 0}
 .mobileTags{display:none}
+.promptLink{color:var(--lime);border-color:#416246;background:#20332a}
+.runNote{margin:10px 0 0;font-size:13px;color:#b9cad8}
+.modelCell .ide{font-size:12px}
 .standout{display:block;margin-top:5px;padding:4px 8px;font-size:12px;border-radius:7px;color:#a7d4ff;background:#1c2c39;border-color:#304961}
 .standout.winner{color:#ffda8e;background:#30281c;border-color:#594425}
 .standout b{padding-left:5px;margin-left:3px;border-left:1px solid #ffffff36}
@@ -82,7 +85,7 @@ function render(){
  const compare=(a,b)=>Number(a.blocked)-Number(b.blocked)||b.v-a.v||(!skill&&a.a.length===1&&b.a.length===1&&a.a[0].bench===b.a[0].bench&&a.a[0].tie&&b.a[0].tie?a.a[0].tie-b.a[0].tie:0)
  compareSkills(rows)
  rows.sort(compare);rows.forEach((r,i)=>r.rank=i&&!compare(r,rows[i-1])?rows[i-1].rank:i+1)
- let link=window.reportUrl&&view.some(r=>window.craneReviews?.[r.seed])?'<a href="'+esc(window.reportUrl)+'" target="_blank">Crane Five scores ↗</a>':''
+ let link=window.reportUrl&&view.some(r=>window.craneReviews?.[r.seed])?'<span class="row"><a href="prompt.html" target="_blank" rel="noopener" class="promptLink">View prompt ↗</a><a href="'+esc(window.reportUrl)+'" target="_blank" rel="noopener">Crane Five scores ↗</a></span>':''
  let out='',head=(h,d='')=>'<div class="row"><h2>'+h+'</h2><div class="push">'+d+'</div></div>',name=(r,i)=>'<button class="name" onclick="profile('+i+')">'+esc(r.m)+' ↗</button>',table=(a,b)=>'<div class="scroll"><table><thead><tr>'+a.map(t=>'<th>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+b+'</tbody></table></div>',panel=b=>'<section class="panel">'+b+'</section>'
  if(!view.length)out=panel('<div class="empty"><h2>Start your first '+domain.toLowerCase()+' comparison</h2><p>Give two models the same benchmark name to compare them here.</p><br><button class="cta" onclick="edit()">＋ Add local result</button></div>')
  else if(tab===0){

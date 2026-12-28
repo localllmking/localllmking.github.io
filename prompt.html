@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crane Five benchmark prompt · LocalLLMKing</title>
+<meta name="description" content="Read and copy the Crane Five prompt for a 3D tower crane simulator. See the requirements, tool instructions and review process.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1016;color:#f0f5fb;font:16px/1.6 "Segoe UI",sans-serif;color-scheme:dark}
+main{max-width:970px;margin:auto;padding:32px clamp(16px,4vw,44px) 72px}a{color:#bafa74;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+header{margin:36px 0 22px}h1{font-size:clamp(32px,5vw,49px);line-height:1.1;letter-spacing:-.04em;margin:8px 0 16px}p{margin:0 0 12px;color:#b6c6d5}b{color:#eef5fb}
+small{color:#bafa74;font-weight:700;letter-spacing:2px}nav,section{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{position:sticky;top:0;background:#0b1016f7;padding:12px 0;border-bottom:1px solid #2a3945;z-index:1}
+button{background:#182129;border:1px solid #384954;color:inherit;padding:10px 14px;border-radius:9px;cursor:pointer;font:600 14px "Segoe UI",sans-serif}
+button[aria-pressed=true]{color:#bafa74;background:#21392e;border-color:#416246}button:hover,button:focus-visible{border-color:#bafa74}
+#copy{margin-left:auto;background:#bafa74;color:#0a1610;border-color:transparent}#copy:hover{background:#d4fdaa}
+#info{font-size:14px;margin:14px 0}pre{margin:0 0 20px;white-space:pre-wrap;overflow-wrap:anywhere;background:#121a21;color:#d7e1eb;border:1px solid #2a3945;border-radius:16px;padding:clamp(14px,3vw,30px);font:15px/1.68 Consolas,monospace}
+@media(max-width:570px){nav button{flex:1 1 42%;font-size:13px;padding:9px 4px}pre{font-size:13px}}
+</style></head><body><main>
+<a href="index.html">← Model leaderboard</a>
+<header><small>CODE &nbsp; / &nbsp; CRANE FIVE</small><h1>Benchmark prompt</h1>
+<p>Each model got one initial attempt to build a playable 3D crane simulator. Four ran in LM Studio Bionic. Sonnet 5 ran in Devin IDE.</p>
+<p><b>Follow-up request (summarized)</b> — After the first delivery, each model was asked to check its work against every requirement, look for bugs in every category and fix them. The scores cover the final builds. Times cover only the initial request and are approximate.</p></header>
+<nav aria-label="Prompt version and actions">
+<button data-version="bionic" aria-pressed="true">Bionic prompt</button>
+<button data-version="brief" aria-pressed="false">Shared brief</button>
+<button id="copy" aria-live="polite">Copy prompt</button><button id="download">Download .txt</button>
+</nav>
+<p id="info"></p>
+<pre id="bionic">You are an expert 3D graphics programmer, physics engineer, and game developer.
+
+Build a highly polished, interactive, realistic 3D construction crane simulator using Three.js, HTML, CSS, and JavaScript.
+
+You are working inside LM Studio Bionic. This benchmark evaluates the working simulator you deliver and how effectively you use Bionic's agent tools to get there. Choose your own workflow. Use any tools available and permitted in this session that help you build, inspect, debug or test the application. These can include project and file tools, shell commands, a local preview server, browser controls, screenshots, console logs, automated tests and documentation lookup. Use tool results to guide your next edits. Tool count earns no credit by itself.
+
+Inspect the current project first. Use Bionic's tools to create and edit index.html directly in the project root. Save progress as you work. You may use temporary development and test files inside this project. Keep the final application in one runnable index.html, with no dependency on temporary files or a running development server. Keep source code and test logs out of chat.
+
+Embed the CSS and JavaScript in index.html. You may import Three.js and a physics engine from a CDN. Everything else must be generated procedurally. No external models, textures, images, or premade environments.
+
+The application must run immediately in a modern desktop browser.
+
+1. ENVIRONMENT AND GRAPHICS
+
+Create a detailed construction site in a modern coastal city during golden hour.
+
+Include:
+- Procedurally generated skyscrapers with varied architecture, windows, rooftops, and balconies.
+- A partially constructed building with exposed concrete floors, columns, scaffolding, and reinforcing steel.
+- Construction vehicles, shipping containers, concrete barriers, traffic cones, pallets, and building materials.
+- A distant ocean, surrounding terrain, and atmospheric haze.
+- Realistic lighting, dynamic shadows, ambient occlusion or equivalent shading, and physically based materials.
+- Animated clouds, moving vehicles, and subtle environmental movement.
+- A functioning day/night cycle with illuminated buildings and construction lights at night.
+
+Make the environment visually cohesive, detailed, and believable. Avoid making everything look like simple untextured cubes.
+
+2. FULLY FUNCTIONAL TOWER CRANE
+
+Build a mechanically convincing tower crane from individually modeled components.
+
+Include:
+- A detailed lattice steel tower with diagonal cross-bracing.
+- Rotating upper assembly.
+- Main horizontal jib and counter-jib.
+- Counterweights.
+- Operator cabin with windows and interior controls.
+- Moving trolley.
+- Variable-length suspension cables.
+- Detailed hook and lifting mechanism.
+- Warning lights, ladders, railings, and structural details.
+
+Every moving component must remain correctly connected during operation.
+
+Controls:
+- A/D: Rotate crane.
+- W/S: Move trolley along the jib.
+- Q/E: Raise and lower the hook.
+- Space: Attach or release cargo.
+- C: Switch camera.
+- R: Reset current challenge.
+- T: Toggle day/night.
+- P: Pause simulation.
+
+Implement smooth acceleration, deceleration, inertia, and mechanical movement limits.
+
+3. REALISTIC PHYSICS
+
+This is the most important requirement.
+
+The suspended hook and attached cargo must behave like a real three-dimensional pendulum.
+
+Implement:
+- Gravity.
+- Momentum and inertia.
+- Swinging caused by crane rotation and trolley acceleration.
+- Physically believable cable-length changes.
+- Damping that gradually reduces oscillation.
+- Cargo with different masses and dimensions.
+- Collision detection with the ground, buildings, platforms, and other cargo.
+- Stable resting contacts and cargo stacking.
+- Correct conservation of momentum when releasing cargo.
+- A cable that remains visually connected to the moving hook.
+- Load capacity that decreases as the trolley moves farther from the tower.
+- An overload warning and safety limiter.
+
+Do not fake swinging with predetermined sine-wave animations.
+
+Use a fixed physics timestep or another numerically stable simulation approach. Physics must remain consistent across different frame rates.
+
+4. INTERACTIVE GAMEPLAY
+
+Create three progressively difficult construction challenges.
+
+Challenge 1:
+Move a shipping container from the ground onto a marked delivery zone.
+
+Challenge 2:
+Lift steel beams and accurately position them on an elevated construction platform.
+
+Challenge 3:
+Transport a heavy concrete component between buildings while avoiding obstacles, controlling swinging, and respecting crane capacity.
+
+Include:
+- Automatic detection of successful placement.
+- Visible target zones.
+- Cargo attachment only when the hook is sufficiently close.
+- Cargo release at any height.
+- Penalties for dropping cargo, excessive impacts, collisions, and inaccurate placement.
+- A scoring system based on time, precision, safety, and efficiency.
+- Challenge progression and completion screens.
+- A sandbox mode with unlimited operation.
+
+5. CAMERA SYSTEM
+
+Implement four genuinely different camera modes:
+- Free orbit camera with mouse rotation, zoom, and panning.
+- First-person operator cabin camera.
+- Hook-following camera.
+- Cinematic overview camera with smooth tracking.
+
+Camera transitions must be smooth. The cameras must remain functional while the crane and cargo are moving.
+
+6. PROFESSIONAL USER INTERFACE
+
+Design a polished industrial simulator interface.
+
+Include:
+- Main menu.
+- Interactive control guide.
+- Current challenge and objectives.
+- Live hook height.
+- Trolley distance.
+- Crane rotation angle.
+- Current load mass.
+- Maximum permitted load.
+- Cable length.
+- Cargo swing angle.
+- Wind speed and direction.
+- Timer and score.
+- Dynamic safety warnings.
+- A working top-down minimap displaying the crane, cargo, obstacles, and delivery zones.
+- Performance counter.
+- Pause and restart controls.
+
+Use a sophisticated dark interface with yellow industrial accents, readable typography, subtle transparency, and clean spacing.
+
+All displayed values must be calculated from the actual simulation.
+
+7. ADDITIONAL TECHNICAL REQUIREMENTS
+
+- Implement adjustable wind that physically affects suspended cargo.
+- Implement a trajectory or projected landing-position indicator.
+- Add a functional debug mode activated with F3 that displays collision boundaries, velocity vectors, cable constraints, and physics statistics.
+- Add procedural mechanical sound effects using the Web Audio API.
+- Support browser resizing.
+- Optimize rendering using instancing and reuse of geometry and materials where appropriate.
+- Aim for smooth performance on a normal gaming PC.
+- Prevent memory leaks when restarting challenges.
+- Handle missing dependencies and initialization errors with useful on-screen messages.
+
+8. QUALITY AND COMPLETENESS
+
+The final result should feel like a polished, playable engineering simulator.
+
+Prioritize in this order:
+1. Working application without runtime errors.
+2. Correct crane mechanics and realistic physics.
+3. Functional gameplay and interaction.
+4. Visual realism and environmental detail.
+5. Interface polish and additional features.
+
+Before finishing, check the saved implementation for:
+- Undefined variables.
+- Incorrect Three.js imports.
+- Broken coordinate transformations.
+- Incorrect parent-child relationships.
+- Physics instability.
+- Incorrect cable positioning.
+- Missing event listeners.
+- Nonfunctional buttons.
+- Initialization order problems.
+- Camera and control conflicts.
+
+Do not provide pseudocode.
+Do not provide a simplified demonstration.
+Do not leave TODOs or placeholder functions.
+Do not describe features that are not actually implemented.
+Do not ask me questions.
+Deliver the complete application in index.html.
+
+9. TEST, FIX AND HAND OFF THE FILE
+
+Use the available Bionic tools to test the saved application before finishing. Open the actual file in a browser or preview when possible. Inspect the rendered scene and check for console errors. Try the controls, including rotating and stopping the crane, adjusting the cable while cargo swings, releasing a load, switching cameras, resetting and completing a delivery. Look for clipping, broken physics, missing interactions and performance issues.
+
+Fix problems you observe and repeat the affected tests. If a tool is unavailable, use another available check and do not claim a test you could not perform. No separate test report is required. Verify that the final index.html exists in the project root, contains the finished simulator and opens independently of your development tools.
+
+Your final chat reply must contain only one clickable file link labeled index.html pointing to the actual saved file. Use the file's absolute path as the link destination. Do not paste HTML, CSS, JavaScript, code blocks, or an implementation summary into chat. If you cannot save the file, report the problem in one short sentence and do not claim the file exists.</pre><pre id="brief" hidden>You are an expert 3D graphics programmer, physics engineer, and game developer.
+
+Build a highly polished, interactive, realistic 3D construction crane simulator using Three.js, HTML, CSS, and JavaScript.
+
+The entire application must be delivered as ONE complete, runnable HTML file. You may import Three.js and a physics engine from a CDN. Everything else must be generated procedurally. No external models, textures, images, or premade environments.
+
+The application must run immediately in a modern desktop browser.
+
+1. ENVIRONMENT AND GRAPHICS
+
+Create a detailed construction site in a modern coastal city during golden hour.
+
+Include:
+- Procedurally generated skyscrapers with varied architecture, windows, rooftops, and balconies.
+- A partially constructed building with exposed concrete floors, columns, scaffolding, and reinforcing steel.
+- Construction vehicles, shipping containers, concrete barriers, traffic cones, pallets, and building materials.
+- A distant ocean, surrounding terrain, and atmospheric haze.
+- Realistic lighting, dynamic shadows, ambient occlusion or equivalent shading, and physically based materials.
+- Animated clouds, moving vehicles, and subtle environmental movement.
+- A functioning day/night cycle with illuminated buildings and construction lights at night.
+
+Make the environment visually cohesive, detailed, and believable. Avoid making everything look like simple untextured cubes.
+
+2. FULLY FUNCTIONAL TOWER CRANE
+
+Build a mechanically convincing tower crane from individually modeled components.
+
+Include:
+- A detailed lattice steel tower with diagonal cross-bracing.
+- Rotating upper assembly.
+- Main horizontal jib and counter-jib.
+- Counterweights.
+- Operator cabin with windows and interior controls.
+- Moving trolley.
+- Variable-length suspension cables.
+- Detailed hook and lifting mechanism.
+- Warning lights, ladders, railings, and structural details.
+
+Every moving component must remain correctly connected during operation.
+
+Controls:
+- A/D: Rotate crane.
+- W/S: Move trolley along the jib.
+- Q/E: Raise and lower the hook.
+- Space: Attach or release cargo.
+- C: Switch camera.
+- R: Reset current challenge.
+- T: Toggle day/night.
+- P: Pause simulation.
+
+Implement smooth acceleration, deceleration, inertia, and mechanical movement limits.
+
+3. REALISTIC PHYSICS
+
+This is the most important requirement.
+
+The suspended hook and attached cargo must behave like a real three-dimensional pendulum.
+
+Implement:
+- Gravity.
+- Momentum and inertia.
+- Swinging caused by crane rotation and trolley acceleration.
+- Physically believable cable-length changes.
+- Damping that gradually reduces oscillation.
+- Cargo with different masses and dimensions.
+- Collision detection with the ground, buildings, platforms, and other cargo.
+- Stable resting contacts and cargo stacking.
+- Correct conservation of momentum when releasing cargo.
+- A cable that remains visually connected to the moving hook.
+- Load capacity that decreases as the trolley moves farther from the tower.
+- An overload warning and safety limiter.
+
+Do not fake swinging with predetermined sine-wave animations.
+
+Use a fixed physics timestep or another numerically stable simulation approach. Physics must remain consistent across different frame rates.
+
+4. INTERACTIVE GAMEPLAY
+
+Create three progressively difficult construction challenges.
+
+Challenge 1:
+Move a shipping container from the ground onto a marked delivery zone.
+
+Challenge 2:
+Lift steel beams and accurately position them on an elevated construction platform.
+
+Challenge 3:
+Transport a heavy concrete component between buildings while avoiding obstacles, controlling swinging, and respecting crane capacity.
+
+Include:
+- Automatic detection of successful placement.
+- Visible target zones.
+- Cargo attachment only when the hook is sufficiently close.
+- Cargo release at any height.
+- Penalties for dropping cargo, excessive impacts, collisions, and inaccurate placement.
+- A scoring system based on time, precision, safety, and efficiency.
+- Challenge progression and completion screens.
+- A sandbox mode with unlimited operation.
+
+5. CAMERA SYSTEM
+
+Implement four genuinely different camera modes:
+- Free orbit camera with mouse rotation, zoom, and panning.
+- First-person operator cabin camera.
+- Hook-following camera.
+- Cinematic overview camera with smooth tracking.
+
+Camera transitions must be smooth. The cameras must remain functional while the crane and cargo are moving.
+
+6. PROFESSIONAL USER INTERFACE
+
+Design a polished industrial simulator interface.
+
+Include:
+- Main menu.
+- Interactive control guide.
+- Current challenge and objectives.
+- Live hook height.
+- Trolley distance.
+- Crane rotation angle.
+- Current load mass.
+- Maximum permitted load.
+- Cable length.
+- Cargo swing angle.
+- Wind speed and direction.
+- Timer and score.
+- Dynamic safety warnings.
+- A working top-down minimap displaying the crane, cargo, obstacles, and delivery zones.
+- Performance counter.
+- Pause and restart controls.
+
+Use a sophisticated dark interface with yellow industrial accents, readable typography, subtle transparency, and clean spacing.
+
+All displayed values must be calculated from the actual simulation.
+
+7. ADDITIONAL TECHNICAL REQUIREMENTS
+
+- Implement adjustable wind that physically affects suspended cargo.
+- Implement a trajectory or projected landing-position indicator.
+- Add a functional debug mode activated with F3 that displays collision boundaries, velocity vectors, cable constraints, and physics statistics.
+- Add procedural mechanical sound effects using the Web Audio API.
+- Support browser resizing.
+- Optimize rendering using instancing and reuse of geometry and materials where appropriate.
+- Aim for smooth performance on a normal gaming PC.
+- Prevent memory leaks when restarting challenges.
+- Handle missing dependencies and initialization errors with useful on-screen messages.
+
+8. QUALITY AND COMPLETENESS
+
+The final result should feel like a polished, playable engineering simulator.
+
+Prioritize in this order:
+1. Working application without runtime errors.
+2. Correct crane mechanics and realistic physics.
+3. Functional gameplay and interaction.
+4. Visual realism and environmental detail.
+5. Interface polish and additional features.
+
+Before answering, internally review your implementation for:
+- Undefined variables.
+- Incorrect Three.js imports.
+- Broken coordinate transformations.
+- Incorrect parent-child relationships.
+- Physics instability.
+- Incorrect cable positioning.
+- Missing event listeners.
+- Nonfunctional buttons.
+- Initialization order problems.
+- Camera and control conflicts.
+
+Do not provide pseudocode.
+Do not provide a simplified demonstration.
+Do not leave TODOs or placeholder functions.
+Do not describe features that are not actually implemented.
+Do not ask me questions.
+Do not split the implementation into multiple files.</pre>
+<a href="index.html">← Model leaderboard</a>
+<script>
+const byId=id=>document.getElementById(id)
+let version,timeout
+function display(){
+ version=location.hash==='#brief'?'brief':'bionic'
+ for(const b of document.querySelectorAll('[data-version]')){
+  const active=b.dataset.version===version
+  byId(b.dataset.version).hidden=!active
+  b.setAttribute('aria-pressed',String(active))
+ }
+ byId('info').textContent=version==='brief'?'Common simulator requirements used for grading. This brief omits the chat delivery instructions.':'Saved LM Studio Bionic prompt, including the tool, testing and file delivery instructions. The Devin IDE session used a different environment.'
+ byId('copy').textContent='Copy prompt'
+}
+for(const b of document.querySelectorAll('[data-version]'))b.onclick=()=>{
+ history.replaceState(null,'','#'+b.dataset.version)
+ display()
+ byId('info').scrollIntoView({block:'start'})
+ window.scrollBy(0,-document.querySelector('nav').offsetHeight-12)
+}
+byId('copy').onclick=async()=>{
+ const block=byId(version)
+ try{await navigator.clipboard.writeText(block.textContent);byId('copy').textContent='Copied ✓'}
+ catch{const selection=getSelection();selection.selectAllChildren(block);byId('copy').textContent='Selected · Copy'}
+ clearTimeout(timeout)
+ timeout=setTimeout(()=>byId('copy').textContent='Copy prompt',2500)
+}
+byId('download').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([byId(version).textContent],{type:'text/plain;charset=utf-8'}))
+ const a=document.createElement('a')
+ a.href=url;a.download='crane-five-'+version+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+display()
+</script></main></body></html>

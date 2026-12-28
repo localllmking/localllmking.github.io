@@ -23,7 +23,7 @@ function hydrate(r){
  const updated={domain:'Code',tps:original?.tps??null,minutes:original?.minutes??null,...r}
  if(original?.ide){
   updated.ide=original.ide
-  if(updated.minutes==null&&!r.ide)updated.minutes=original.minutes
+  if(updated.minutes==null&&!r.ide&&original.ide==='Devin IDE')updated.minutes=original.minutes
   if(updated.minutes!=null)updated.timeSource='Operator estimate'
  }
  return updated
@@ -57,7 +57,7 @@ function metric(a,k){
  if(!b.length)return '<span class="muted" aria-label="Unavailable">—</span>'
  let value=avg(b,r=>r[k]),verified=k==='tps'&&b.every(isMeasured)
  let label=verified?'Bionic logs':k==='tps'?'Estimated speed':'Estimated completion time'
- let text=verified?value.toFixed(2):'≈'+Number(value.toFixed(2))
+ let text=verified?value.toFixed(2):(k==='minutes'?'':'≈')+Number(value.toFixed(2))
  return '<span class="num '+(verified?'green':'')+'" title="'+label+' · '+b.length+' of '+a.length+' runs">'+text+(k==='minutes'?' min':'')+'</span>'
 }
 function metricCells(a){return '<td>'+metric(a,'tps')+'</td><td>'+metric(a,'minutes')+'</td>'}
@@ -67,9 +67,9 @@ function metricsSummary(a){
 }
 function timingNotes(){
  let crane=view.some(r=>window.craneReviews?.[r.seed])
- return '<details class="timing"><summary>≈ Estimated &nbsp; · &nbsp; — Unavailable'+(crane?' &nbsp; · &nbsp; <span class="green">26.81 verified in Bionic</span>':'')+' &nbsp; · &nbsp; How to read timings</summary>'+
+ return (crane?'<p class="runNote">Crane Five times cover the first request only. Scores include the follow-up review and fixes.</p>':'')+'<details class="timing"><summary>≈ Estimated speed &nbsp; · &nbsp; — Unavailable'+(crane?' &nbsp; · &nbsp; <span class="green">26.81 verified in Bionic</span>':'')+' &nbsp; · &nbsp; How to read timings</summary>'+
  '<p>Tokens per second measures decoding. Time to finish is an approximate wall-clock duration. Both are shown for context and add no quality points. For multiple runs we show the mean of available values for each column.</p>'+
- (crane?'<p>Crane Five durations are the operator’s recollections. Pauses and restarts make them approximate. MXFP4 speed was measured. The other listed speeds are estimates. The operator ran Sonnet 5 in Devin IDE and recalls about 56 minutes to finish. Its token rate is unknown.</p>':'')+'</details>'
+ (crane?'<p>Crane Five times are estimates for the initial request. Each model then got a separate request to check every requirement and fix bugs. That review time is excluded. MXFP4 speed was measured. The other listed speeds are estimates. Sonnet 5 ran in Devin IDE. Its token rate is unknown.</p>':'')+'</details>'
 }
 function extraFields(r){
  return '<div class="row"><label>Category<select id="category">'+options(domains,r.domain||domain)+'</select></label><label>Tokens / second<input type="number" min="0.001" step="any" id="tps" placeholder="Optional" value="'+esc(r.tps??'')+'"></label><label>Time to finish (min)<input type="number" min="0.001" step="any" id="minutes" placeholder="Optional" value="'+esc(r.minutes??'')+'"></label></div>'
