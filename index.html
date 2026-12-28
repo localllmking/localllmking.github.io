@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Compare local language model performance, explore Crane Five scores and play five crane simulators."><title>localLLmkingleaderbored • Local model lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1015;color:#edf2f5;font:14px/1.5 "Segoe UI",sans-serif;--muted:#97a7b6;--lime:#bafa74;--border:#29333c;color-scheme:dark}header{border-bottom:1px solid var(--border);background:#0f151b}main,.wrap{max-width:1480px;margin:auto;padding:0 5vw}.row,.wrap,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wrap{min-height:76px}.push{margin-left:auto}.logo{font-size:21px;font-weight:700;letter-spacing:-.8px;display:flex;align-items:center;gap:10px;margin-right:4vw}.logo i{display:inline-block;width:29px;height:28px;transform:skewX(-13deg);background:var(--lime);clip-path:polygon(0 100%,0 50%,25% 50%,25% 100%,37% 100%,37% 25%,62% 25%,62% 100%,74% 100%,74% 0,100% 0,100% 100%)}
+button,input,textarea,select,a{font:inherit;color:inherit;border:1px solid #33404c;background:#182129;padding:9px 14px;border-radius:9px;text-decoration:none;max-width:100%}button,a{cursor:pointer;font-weight:600}button:hover,a:hover{border-color:var(--lime);color:var(--lime)}.cta,.cta:hover{color:#10220e;background:var(--lime);border-color:var(--lime)}.plain,nav button{border-color:transparent;background:none;color:var(--muted)}nav button.on{background:#222d36;color:white}h1,h2,p{margin:0}h1{font-size:clamp(30px,3vw,43px);letter-spacing:-1.6px;line-height:1.25}h2{font-size:19px;letter-spacing:-.4px}small,.muted,p{color:var(--muted)}.k,th{font:600 11px/1.5 "Segoe UI";text-transform:uppercase;letter-spacing:1.35px;color:var(--muted)}.green{color:var(--lime)}.heading{padding:40px 0 25px;align-items:flex-end}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-top:18px}.panel,dialog{background:#121a21;border:1px solid var(--border);border-radius:17px;padding:23px;min-width:0}.panel{margin-bottom:18px}.grid .panel{margin:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:15px 10px;white-space:nowrap;border-bottom:1px solid #263039}tr:last-child td{border:none}th{padding-top:22px}tbody tr:hover{background:#ffffff04}.num{font:600 16px Consolas,monospace}.rank{display:inline-grid;place-items:center;background:#26303a;color:#c2ccd6;border-radius:9px;width:32px;height:32px;font-weight:700}.r1{color:#ffcf69;background:#ffbf321c}.r2{color:#dce8fb;background:#cfe4ff1c}.r3{color:#f6ad81;background:#f88e541c}.name{border:0;background:none;padding:5px 0;text-align:left}.bar{height:9px;background:#27323b;border-radius:6px;overflow:hidden;display:flex;min-width:110px}.bar i{background:var(--c);width:var(--w)}.bar b{width:var(--u);background:repeating-linear-gradient(120deg,#81939f 0 2px,#495864 2px 4px)}.tag{border:1px solid #34434d;color:#b5c4d1;padding:4px 9px;border-radius:7px;font-size:12px}.hero{background:radial-gradient(ellipse at 90% 0,#243b34,transparent 68%),#131e22}.hero h2{font-size:25px;line-height:1.22;margin:14px 0}.line{margin-top:15px}.line .bar{margin-top:6px}.cell{text-align:center;border-radius:7px;padding:10px;font:14px Consolas}.empty{padding:50px 0;text-align:center}dialog{width:620px;max-height:90vh;box-shadow:0 15px 80px #0009;color:white}dialog::backdrop{background:#02060bc7;backdrop-filter:blur(4px)}label{display:block;flex:1;min-width:120px;color:#aec0cf;font-size:13px;margin:8px 0}input,textarea,label select{width:100%;margin-top:5px;background:#0c131a;color:white}footer{padding:20px 0 45px}#msg{color:#ffb199}#notice{position:fixed;bottom:22px;left:5%;background:#d4f6ba;color:#14230b;border-radius:10px;padding:12px 20px;z-index:10}#notice:empty{display:none} @media(max-width:900px){.wrap{padding-block:12px}.grid{grid-template-columns:1fr}.panel{padding:15px}nav{order:3;gap:2px}nav button{padding:7px}.heading{padding-top:22px}}
+.wrap,main{max-width:1640px;padding-inline:4vw}.logo{margin-right:1.4vw;white-space:nowrap}.wrap{padding-block:12px}nav{gap:2px}
+#domains{display:flex;padding:4px;background:#10181f;width:fit-content;border:1px solid var(--border);border-radius:12px;margin-top:26px;gap:4px}
+#domains button{color:#afbdcc;border:0;background:none;min-width:119px}
+#domains .chosen{background:#284433;color:var(--lime)}
+#domains button:hover{color:white}.heading{padding-top:19px}#counts{margin-bottom:6px}
+.skillRow{display:block;width:100%;margin-top:7px;background:none;border:1px solid transparent;padding:7px 8px;text-align:left;font-weight:500}
+.skillRow:hover,.skillRow:focus-visible{border-color:#516e59;background:#1b2a2b}.info{display:inline-block;font-size:11px;text-align:center;color:var(--muted);line-height:14px;width:16px;border:1px solid #49606a;border-radius:50%;margin-left:4px}
+.prompt{margin:14px 0 8px;overflow-wrap:anywhere}.requestBody{white-space:pre-wrap;overflow-wrap:anywhere;max-width:94ch}.hint{margin-top:15px}
+.metric{background:#1c2931;border-radius:10px;padding:14px;margin:15px 0;gap:46px}.timing{color:var(--muted);font-size:13px;margin-top:13px}.timing p{margin:8px 0}.timing summary,summary{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}td,th{padding-inline:8px}.name{white-space:normal;min-width:165px}#requestLabel{margin-bottom:1px}
+@media(max-width:1150px){nav{order:3;width:100%}.panel{padding:16px}.wrap{gap:6px}.wrap nav button{padding:7px 10px}}@media(max-width:680px){.logo{width:100%;margin-bottom:8px}.wrap>.push,.heading .push{margin:0}nav{font-size:13px}.wrap nav button{padding:7px}.row{gap:8px}.metric{gap:28px}}
+.mobileMetrics{display:none}
+@media(max-width:850px){
+ .standings td:nth-child(n+4),.standings th:nth-child(n+4){display:none}
+ .standings .name{min-width:0}.standings th{letter-spacing:.5px}.standings td,.standings th{padding-inline:4px}
+ .mobileMetrics{display:block;color:var(--muted);white-space:normal}.mobileMetrics .num{font-size:12px}
+ .standings td:last-child{white-space:normal}.standings td:nth-child(3){font-size:14px}
+}
+.modelCell{display:flex;align-items:center;gap:14px}.modelCell .name{min-width:112px}.ide{display:block;color:#a7becb}
+.play{position:relative;display:block;padding:0;min-width:96px;width:96px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;flex-shrink:0}
+.play img{display:block;width:100%;height:100%;object-fit:cover}
+.play span{display:grid;place-items:center;border-radius:50%;background:#09121ace;color:#fff;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:26px;width:26px;font-size:11px;padding-left:2px;border:1px solid #ffffff66}
+.play:hover span,.play:focus-visible span{background:var(--lime);color:#10171e}
+.skillTags{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.skillTags b{color:var(--lime);margin-right:3px}.skillTags .tag:nth-child(2) b{color:#87c9ff}.skillTags .tag{padding:3px 8px}
+.cinema{width:min(1140px,94vw)}.cinema video{display:block;width:100%;aspect-ratio:16/9;max-height:65vh;border-radius:9px;background:#080c10;margin:14px 0 18px}.filmProfile{margin:12px 0}
+.mobileTags{display:none}
+.standout{display:block;margin-top:5px;padding:4px 8px;font-size:12px;border-radius:7px;color:#a7d4ff;background:#1c2c39;border-color:#304961}
+.standout.winner{color:#ffda8e;background:#30281c;border-color:#594425}
+.standout b{padding-left:5px;margin-left:3px;border-left:1px solid #ffffff36}
+.standout:hover,.standout:focus-visible{border-color:currentColor}
+.comparison{margin:16px 0;border:1px solid var(--border);border-radius:12px;background:#0d151b;padding:14px}
+.comparison p{font-size:13px;margin-top:4px}.comparison strong{color:#ffda8e;overflow-wrap:anywhere}
+.comparison small{display:block;margin-top:3px}
+@media(min-width:1150px){.standings .skillTags{flex-direction:row}.standings td:last-child{width:1%}}
+@media(max-width:1149px){.standings td:last-child{white-space:normal;min-width:137px}.standout{white-space:normal;text-align:left;overflow-wrap:anywhere}}
+.gameActions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:5px}
+a.gameLink{display:inline-flex;align-items:center;white-space:nowrap;background:#223a2b;color:var(--lime);border-color:#385940}
+.gameActions .gameLink{padding:3px 8px;font-size:12px;border-radius:6px}
+a.gameLink:hover,a.gameLink:focus-visible{background:var(--lime);color:#10171e}
+@media(min-width:851px) and (max-width:980px){.standings td:nth-child(7),.standings th:nth-child(7){display:none}}
+@media(max-width:1250px){.standings th:nth-child(4),.standings td:nth-child(4){display:none}.standings .name{min-width:115px}.play{min-width:72px;width:72px}}
+@media(max-width:850px){.mobileTags{display:block;margin-top:6px}.mobileTags .skillTags{flex-direction:row;flex-wrap:wrap}.modelCell{gap:7px;flex-wrap:wrap}.mobileTags .tag{font-size:11px}.standings td:nth-child(2){white-space:normal}.standings .name{min-width:0}.cinema{padding:12px}.cinema h2{font-size:16px}.cinema button,.cinema a{font-size:13px;padding:7px 9px}}
+
+</style>
+<header><div class="wrap"><div class="logo"><i></i>localLLmkingleaderbored</div><nav id="nav"></nav><button class="push" onclick="backup()">Data ↗</button><button class="cta" onclick="edit()">＋ Add local result</button></div></header>
+<main><div id="domains" role="group" aria-label="Category"></div><div class="row heading"><div><div class="k green" id="counts"></div><h1 id="title"></h1></div><div class="push row" id="filters"><select aria-label="Benchmark" id="filter" onchange="bench=this.value;render()"></select><select id="skill" aria-label="Skill" onchange="skill=this.value;render()"></select></div></div><p style="margin:-10px 0 18px;font-size:13px">Edits and requests stay in this browser. <a style="padding:0;background:none;border:0;color:var(--lime)" href="https://github.com/localllmking/localllmking.github.io" rel="noopener" target="_blank">GitHub ↗</a></p><div id="content"></div><footer class="muted" id="foot"></footer></main>
+<dialog id="modal"><div class="row"><h2 id="heading"></h2><button class="push plain" onclick="modal.close()">✕</button></div><div id="body"></div><p id="msg"></p></dialog><div id="notice"></div>
+<script src="crane.js"></script><script src="features.js"></script><script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),uniq=a=>[...new Set(a)].sort(),fmt=n=>n==null?'—':Number(n).toFixed(1),key='benchboard.v1',tabs=['Leaderboard','Strengths','Results','Requests'],modal=$('modal'),palette=['#bafa74','#6bdac5','#79b8fc','#c29bff','#ffb173','#f189ab']
+let db=[],tab=0,bench='',skill='',timer
+try{let cached=JSON.parse(localStorage.getItem(key)||'null');db=cached??window.initial??[];if(cached){let seen=JSON.parse(localStorage.getItem(key+'.imported')||'[]');for(let r of window.initial||[])if(r.seed&&!seen.includes(r.seed)&&!cached.some(x=>x.seed===r.seed))db.push({...r,weight:cached.find(x=>x.bench===r.bench)?.weight??r.weight})}}catch{db=window.initial||[]}
+const avg=(a,f)=>a.reduce((s,x)=>s+f(x),0)/a.length,skills=a=>uniq(a.flatMap(r=>Object.keys(r.skills))),names=a=>uniq(a.map(x=>x.model)),tests=a=>uniq(a.map(x=>x.bench)),options=(a,s)=>a.map(x=>'<option '+(x===s?'selected':'')+'>'+esc(x)+'</option>').join(''),bar=(n,u=0,c=0)=>'<div class="bar" style="--w:'+n+'%;--u:'+u+'%;--c:'+palette[c%6]+'"><i></i><b></b></div>',range=(n,u)=>fmt(n)+(u>0.000001?'–'+fmt(n+u):''),line=(label,n,u,i)=>'<div class="line"><div class="row"><span>'+esc(label)+'</span><span class="push num">'+range(n,u)+'</span></div>'+bar(n,u,i)+'</div>'
+function flash(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',4200)}
+function save(a){try{localStorage.setItem(key,JSON.stringify(a));localStorage.setItem(key+'.imported',JSON.stringify((window.initial||[]).map(r=>r.seed)))}catch{throw Error('Local storage unavailable. Use the same regular browser and enable storage.')}db=a;modal.close();render();flash('Saved on this device')}
+function show(h,b){stopVideo();$('heading').textContent=h;$('body').innerHTML=b;$('msg').textContent='';modal.showModal();modal.scrollTop=0}
+function aggregate(a,k=''){
+ let b=a.filter(x=>!k||Object.hasOwn(x.skills,k)),t=tests(b),sum=0,u=0,w=0
+ for(let test of t){let g=b.filter(x=>x.bench===test),wt=g[0].weight;sum+=wt*avg(g,x=>k?x.skills[k]:100*(x.low?1-x.score/x.max:x.score/x.max));u+=wt*avg(g,x=>k?x.gaps?.[k]||0:100*x.gap/x.max);w+=wt}
+ return {v:w?sum/w:null,u:w?u/w:0,count:t.length}
+}
+let rows=[],view=[]
+function render(){
+ let pool=db.filter(r=>domainOf(r)===domain)
+ $('domains').innerHTML=domains.map((d,i)=>'<button aria-pressed="'+(domain===d)+'" class="'+(domain===d?'chosen':'')+'" onclick="changeDomain(domains['+i+'])">'+d+'</button>').join('')
+ $('filters').style.display=tab===3?'none':'flex'
+ if(!tests(pool).includes(bench))bench=''
+ view=pool.filter(r=>!bench||r.bench===bench)
+ let dims=skills(view)
+ if(!dims.includes(skill))skill=''
+ $('nav').innerHTML=tabs.map((t,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';render()">'+t+'</button>').join('')
+ $('filter').innerHTML='<option value="">All benchmarks</option>'+options(tests(pool),bench)
+ $('skill').innerHTML='<option value="">Overall score</option>'+options(dims,skill);$('skill').hidden=tab!==0
+ $('title').textContent=['Model leaderboard','Skill comparison','Result history','Evaluation requests'][tab]
+ $('counts').textContent=countText(names(view).length,'model')+'   /   '+countText(tests(view).length,'benchmark')+'   /   '+countText(view.length,'result')
+ if(tab===3){$('counts').textContent=domain+' / requests';$('content').innerHTML=requestPage();$('foot').textContent='Export a copy before moving to another browser.';return}
+ rows=names(view).map(m=>{let a=view.filter(r=>r.model===m);return {m,a,...aggregate(a,tab? '':skill),blocked:!skill&&tab===0&&tests(view).length===1&&a.every(r=>r.blocked)}}).filter(x=>x.v!==null)
+ const compare=(a,b)=>Number(a.blocked)-Number(b.blocked)||b.v-a.v||(!skill&&a.a.length===1&&b.a.length===1&&a.a[0].bench===b.a[0].bench&&a.a[0].tie&&b.a[0].tie?a.a[0].tie-b.a[0].tie:0)
+ compareSkills(rows)
+ rows.sort(compare);rows.forEach((r,i)=>r.rank=i&&!compare(r,rows[i-1])?rows[i-1].rank:i+1)
+ let link=window.reportUrl&&view.some(r=>window.craneReviews?.[r.seed])?'<a href="'+esc(window.reportUrl)+'" target="_blank">Crane Five scores ↗</a>':''
+ let out='',head=(h,d='')=>'<div class="row"><h2>'+h+'</h2><div class="push">'+d+'</div></div>',name=(r,i)=>'<button class="name" onclick="profile('+i+')">'+esc(r.m)+' ↗</button>',table=(a,b)=>'<div class="scroll"><table><thead><tr>'+a.map(t=>'<th>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+b+'</tbody></table></div>',panel=b=>'<section class="panel">'+b+'</section>'
+ if(!view.length)out=panel('<div class="empty"><h2>Start your first '+domain.toLowerCase()+' comparison</h2><p>Give two models the same benchmark name to compare them here.</p><br><button class="cta" onclick="edit()">＋ Add local result</button></div>')
+ else if(tab===0){
+ let uncertain=rows.some(x=>x.u>0),total=tests(view).length
+ out=panel(head(uncertain?'Standings by confirmed score':'Standings',link)+ '<div class="standings">'+table(['Rank','Model','Score / 100','Distribution','Tokens/s','Time to finish','Coverage','Strongest skills'],rows.map((r,i)=>'<tr><td><span class="rank r'+r.rank+'">'+r.rank+'</span></td><td>'+modelCell(r,i,name(r,i))+(r.blocked?' • Unplayable':'')+'<span class="mobileTags">'+skillTags(r)+'</span><small class="mobileMetrics">'+metric(r.a,'tps')+' tok/s · '+metric(r.a,'minutes')+'</small></td><td class="num">'+range(r.v,r.u)+'</td><td style="width:16%">'+bar(r.v,r.u,i)+'</td>'+metricCells(r.a)+'<td>'+r.count+' / '+total+'</td><td>'+skillTags(r)+'</td></tr>').join(''))+'</div>'+(uncertain?'<p>Hatched segments show unverified points. Overlapping ranges can change the order.</p>':'')+timingNotes())
+ let first=rows[0],best=strength(first)
+ out+='<div class="grid">'+panel(head('Field averages','<button class="plain" onclick="tab=1;render()">Skill matrix →</button>')+(dims.length?'<p>Select a skill to see its definition and scores.</p>'+dims.map(k=>{let a=rows.map(r=>aggregate(r.a,k)).filter(x=>x.v!=null);return {k,v:avg(a,x=>x.v),u:avg(a,x=>x.u)}}).sort((a,b)=>b.v-a.v).map(fieldLine).join(''):tests(view).map((t,i)=>line(t,avg(names(view.filter(r=>r.bench===t)),m=>aggregate(view.filter(r=>r.bench===t&&r.model===m)).v),0,i)).join('')))+'<section class="panel hero"><div class="k green">'+(uncertain?'Provisional leader':rows[1]?.rank===1?'Joint leader':'Top model')+'</div><h2>'+esc(first.m)+'</h2><p>'+countText(first.a.length,'recorded result')+' · '+countText(first.count,'benchmark')+' scored</p>'+best.slice(0,4).map((x,i)=>line(x.k,x.v,x.u,i)).join('')+'<br><button onclick="profile(0)">Model profile ↗</button></section></div>'
+ }else if(tab===1){
+ for(let by of [true,false]){let fields=by?dims:tests(view);if(fields.length)out+=panel(head(by?'Skills by model':'Benchmarks by model')+table(['Model',...fields],rows.map((r,i)=>'<tr><td>'+name(r,i)+'</td>'+fields.map(k=>{let x=by?aggregate(r.a,k):aggregate(r.a.filter(z=>z.bench===k));return '<td><div class="cell" style="background:rgba(153,240,128,'+(x.v/250)+')">'+range(x.v,x.u)+'</div></td>'}).join('')+'</tr>').join('')))}
+ }else out=panel(head('Recorded runs',link)+table(['Model','Benchmark','Raw score','Tokens/s','Time to finish','Weight','Date',''],[...view].reverse().map(r=>'<tr><td>'+esc(r.model)+'</td><td>'+esc(r.bench)+'</td><td>'+range(r.score,r.gap)+' / '+r.max+(r.low?' ↓':'')+'</td>'+metricCells([r])+'<td>'+r.weight+'</td><td>'+esc(r.date)+'</td><td><button onclick="edit('+db.indexOf(r)+')">Edit</button></td></tr>').join('')))
+ $('content').innerHTML=out
+ $('foot').textContent='The numbered tags show the two highest confirmed skill percentages for each model. Ties are listed alphabetically. Select a badge to see where a model leads the field. The largest outright lead comes first. Models without a win show their best rank. Comparisons skip skills with only one score or a tie across the whole field. Each run is scaled to 100. Repeats are averaged within a benchmark, then benchmark weights apply. Missing results are excluded. Compare coverage before drawing conclusions. Skill scores are independent percentages. Rankings only include results in the selected category. Saved in this browser • Back up your data before moving this file.'
+}
+function strength(r){return skills(r.a).map(k=>({k,...aggregate(r.a,k)})).sort((x,y)=>y.v-x.v||x.k.localeCompare(y.k))}
+function reviewLink(x){
+ let item=window.craneReviews?.[x.seed]
+ return item?.anchor&&window.reportUrl?'<br><a target="_blank" rel="noopener" href="'+esc(window.reportUrl+'#'+item.anchor)+'">View skill scores ↗</a><br><br>':''
+}
+function profile(i){let r=rows[i];show(r.m,filmProfile(r,i)+skillComparison(r)+metricsSummary(r.a)+'<p>Scores by skill · strongest first</p>'+strength(r).map((x,i)=>line(x.k,x.v,x.u,i)).join('')+'<br><h2>Benchmarks</h2>'+tests(r.a).map((t,i)=>{let a=aggregate(r.a.filter(x=>x.bench===t));return line(t,a.v,a.u,i)}).join('')+'<br>'+r.a.map(x=>'<button onclick="edit('+db.indexOf(x)+')">'+esc(x.bench)+' · '+esc(x.date)+' ↗</button>'+metricsSummary([x])+'<p>'+esc(x.notes)+'</p>'+reviewLink(x)+'<br>').join('')+'<button class="cta" onclick="edit(-1,'+i+')">＋ Add local result</button>')}
+function valid(a){let weights=new Map();for(let r of a){
+ if(typeof r.low!=='boolean'||typeof r.blocked!=='boolean'||!['model','bench','date','notes'].every(k=>typeof r[k]==='string')||!r.model.trim()||!r.bench.trim()||![r.score,r.gap,r.max,r.weight].every(Number.isFinite)||r.weight<=0||r.max<=0||r.score<0||r.gap<0||r.score+r.gap>r.max+1e-8||r.low&&r.gap||!r.skills||typeof r.skills!=='object'||Object.entries(r.skills).some(([k,v])=>!k.trim()||!Number.isFinite(v)||v<0||!Number.isFinite(r.gaps?.[k]??0)||(r.gaps?.[k]??0)<0||v+(r.gaps?.[k]??0)>100.000001))throw Error('Check names, positive weights, score range and skill percentages.')
+ const group=JSON.stringify([domainOf(r),r.bench])
+ if(!domains.includes(domainOf(r))||[r.tps,r.minutes].some(v=>v!=null&&(!Number.isFinite(v)||v<=0)))throw Error('Check category, speed and duration.')
+ if(weights.has(group)&&weights.get(group)!==r.weight)throw Error('Use one weight per benchmark.');weights.set(group,r.weight)
+}return a}
+function edit(i=-1,j=-1){
+ let r=db[i]||{model:rows[j]?.m||'',bench,score:'',max:100,weight:1,skills:{},date:new Date().toLocaleDateString('sv-SE'),notes:'',gap:0},field=(k,l,type='text',x='')=>'<label>'+l+'<input required id="'+k+'" type="'+type+'" value="'+esc(r[k])+'" '+x+'></label>'
+ show(i<0?'Add a result':'Edit result','<form id="entry">'+field('model','Model & quantization','text','list="models"')+'<datalist id="models">'+options(names(db))+'</datalist>'+field('bench','Benchmark','text','list="tests"')+'<datalist id="tests">'+options(tests(db.filter(y=>domainOf(y)===domain)))+'</datalist><div class="row">'+field('score','Score','number','step="any"')+field('max','Maximum','number','step="any"')+field('weight','Benchmark weight','number','step="any"')+'</div>'+extraFields(r)+'<div class="row"><label>Direction<select id="low"><option>Higher is better</option><option '+(r.low?'selected':'')+'>Lower is better</option></select></label>'+field('date','Run date','date')+'</div><label>Skills · one per line, in percent. Add +N for unverified points.<textarea id="dims" rows="4" placeholder="Coding = 90&#10;Reasoning = 78">'+esc(Object.entries(r.skills).map(([k,v])=>k+' = '+v+(r.gaps?.[k]?' +'+r.gaps[k]:'')).join('\n'))+'</textarea></label><label>Notes<textarea id="notes">'+esc(r.notes)+'</textarea></label><details><summary>Advanced</summary>'+field('gap','Unverified points (higher is better only)','number','step="any"')+'<label><input style="width:auto" type="checkbox" id="blocked" '+(r.blocked?'checked':'')+'> Unplayable</label></details><p>Weight applies to all runs of this benchmark.</p><div class="row">'+(i>=0?'<button type="button" id="del">Delete</button>':'')+'<button class="cta push">Save result</button></div></form>')
+ function defaults(){let t=db.find(x=>domainOf(x)===$('category').value&&x.bench===$('bench').value.trim());if(t){$('weight').value=t.weight;$('max').value=t.max;$('low').selectedIndex=+!!t.low}}
+ $('category').onchange=()=>{$('tests').innerHTML=options(tests(db.filter(y=>domainOf(y)===$('category').value)));defaults()}
+ $('bench').onchange=defaults;if(i<0)defaults()
+ if(i>=0)$('del').onclick=()=>{if(confirm('Remove this result?'))save(db.filter(x=>x!==r))}
+ $('entry').onsubmit=e=>{e.preventDefault();try{
+ let x={seed:r.seed,domain:$('category').value,tps:$('tps').value?+$('tps').value:null,minutes:$('minutes').value?+$('minutes').value:null,skills:Object.create(null),gaps:Object.create(null),low:!!$('low').selectedIndex,blocked:$('blocked').checked}
+ for(let k of ['model','bench','date','notes'])x[k]=$(k).value.trim()
+ for(let k of ['score','max','weight','gap'])x[k]=+$(k).value
+ for(let s of $('dims').value.split('\n').filter(s=>s.trim())){let m=s.match(/^(.+?)\s*[=:]\s*([\d.]+)\s*%?\s*(?:\+([\d.]+))?\s*$/);if(!m||Object.hasOwn(x.skills,m[1].trim()))throw Error('Use unique lines like Physics = 85');x.skills[m[1].trim()]=+m[2];x.gaps[m[1].trim()]=+(m[3]||0)}
+ if(x.seed&&(x.model!==r.model||x.bench!==r.bench||x.domain!==domainOf(r)))delete x.seed
+ if(x.seed&&r.ide)x.ide=r.ide
+ x.timeSource=x.minutes?'Operator estimate':null
+ x.speedSource=isMeasured(x)?'Bionic':x.tps?'Estimate':null
+ let a=db.slice();a[i<0?a.length:i]=x;valid([x]);const oldBench=bench
+ a=valid(a.map(y=>domainOf(y)===x.domain&&y.bench===x.bench?{...y,weight:x.weight}:y))
+ bench=bench?x.bench:'';skill='';domain=x.domain;if(tab===3)tab=0;save(a);changeDomain(domain);if(oldBench){bench=x.bench;render()}
+ }catch(error){$('msg').textContent=error.message}}
+}
+function download(s,ext,name='localLLmkingleaderbored'){let a=document.createElement('a');a.download=name+'.'+ext;a.href=URL.createObjectURL(new Blob([s]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function parseCSV(text){
+ let rows=[],row=[],v='',q=false
+ for(let j=0;j<text.length;j++){let c=text[j]
+ if(c==='"'){if(q&&text[j+1]==='"'){v+=c;j++}else q=!q}
+ else if(!q&&(c===','||c==='\n'||c==='\r')){row.push(v.trim());v='';if(c!==','){if(row.some(Boolean))rows.push(row);row=[];if(c==='\r'&&text[j+1]==='\n')j++}}
+ else v+=c}
+ if(q)throw Error('Unclosed quoted field.')
+ if(row.length||v.trim())rows.push([...row,v.trim()])
+ let fields=rows.shift()?.map(k=>k.replace(/^\ufeff/,'').trim())||[]
+ if(!rows.length||!fields.includes('model')||!fields.includes('bench')||!fields.includes('score'))throw Error('Include model, bench and score columns and at least one row.')
+ return rows.map((r,i)=>{
+ if(r.length!==fields.length)throw Error('Check column count on row '+(i+2))
+ let x=Object.fromEntries(fields.map((k,j)=>[k,r[j]]))
+ if(!x.score)throw Error('Missing score on row '+(i+2))
+ let skills=JSON.parse(x.skills||'{}')
+ for(let k of fields)if(k.startsWith('skill:')&&x[k])skills[k.slice(6).trim()]=Number(x[k])
+ return {domain:x.domain||domain,ide:x.ide||'',timeSource:x.minutes?'Operator estimate':null,tps:x.tps?Number(x.tps):null,minutes:x.minutes?Number(x.minutes):null,speedSource:x.tps?'Estimate':null,model:x.model,bench:x.bench,score:Number(x.score),max:Number(x.max||100),gap:Number(x.gap||0),low:/^(true|yes|1)$/i.test(x.low),weight:Number(x.weight||db.find(r=>domainOf(r)===(x.domain||domain)&&r.bench===x.bench)?.weight||1),blocked:/^(true|yes|1)$/i.test(x.blocked),skills,gaps:JSON.parse(x.gaps||'{}'),date:x.date||new Date().toLocaleDateString('sv-SE'),notes:x.notes||''}
+ })
+}
+function backup(){show('Your data','<p>Keep a JSON backup to restore every result in another browser.</p><br><div class="row"><button id="json">Export JSON</button><button id="csv">Export CSV</button></div><br><h2>Import scores</h2><p>Add rows from a CSV file. The required columns are model, bench and score. Maximum defaults to 100. Optional domain is Code or Medicine and defaults to the active category. Use tps and minutes for estimated speed and time. Add a column such as skill:Physics for percentages.</p><label>CSV results<input type="file" id="batch" accept=".csv"></label><div class="row"><button id="template">CSV template</button><button id="append" class="cta">Add CSV results</button></div><br><label>Restore a JSON backup<input type="file" id="file" accept=".json"></label><button id="restore">Restore…</button>')
+ $('template').onclick=()=>download('model,bench,score,max,weight,domain,tps,minutes,skill:Reasoning,skill:Coding,notes\r\n','csv')
+ $('append').onclick=async()=>{try{if(!$('batch').files.length)throw Error('Choose a CSV file.');let rows=parseCSV(await $('batch').files[0].text());let a=valid(db.concat(rows));if(confirm('Append '+rows.length+' results? Existing data will be kept.')){bench='';skill='';tab=0;save(a)}}catch(e){$('msg').textContent=e.message}}
+ $('json').onclick=()=>download(JSON.stringify(db,null,2),'json')
+ $('csv').onclick=()=>{let keys=['model','bench','domain','tps','minutes','speedSource','timeSource','ide','score','max','gap','weight','low','date','notes','blocked','skills','gaps'];download('\ufeff'+[keys,...db.map(r=>keys.map(k=>r[k]!=null&&typeof r[k]==='object'?JSON.stringify(r[k]):r[k]??''))].map(a=>a.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'),'csv')}
+ $('restore').onclick=async()=>{try{let a=valid(JSON.parse(await $('file').files[0].text()).map(hydrate));if(Array.isArray(a)&&confirm('Replace your results with '+a.length+' records?'))save(a)}catch{$('msg').textContent='Choose a valid localLLmkingleaderbored JSON backup.'}}
+}
+modal.addEventListener('close',stopVideo)
+initFeatures()
+render()
+</script></html>
